@@ -37,6 +37,13 @@ body {
 
 main, header, section { position: relative; z-index: 1; }
 
+/* Background peaks. Drawn as an SVG image rather than clip-path + opacity: Chrome re-renders the
+   .card backdrop-filter whenever anything in the card repaints, and drops the clip-path when it does. */
+.mountains {
+  position: fixed; inset: auto 0 0 0; height: 24vh; pointer-events: none; z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='100'%3E%3Cstop offset='0' stop-color='%23c9dcf2'/%3E%3Cstop offset='1' stop-color='%237f9dc0'/%3E%3C/linearGradient%3E%3Cpolygon points='0,100 0,55 18,20 32,50 50,5 68,45 82,25 100,60 100,100' fill='url(%23g)' fill-opacity='.55'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
 .card {
   padding: 1.5rem;
   border-radius: 18px;
@@ -73,9 +80,12 @@ button {
   cursor: pointer;
   color: var(--deep);
   background: linear-gradient(180deg, #ffffff, var(--ice));
-  transition: transform .1s, filter .2s;
+  transition: transform .1s;
 }
-button:hover { filter: brightness(1.05); }
+/* Background, not filter: a filter inside the backdrop-filter .card makes Chrome re-render the
+   blurred backdrop on hover, which flickers the mountains behind it. */
+button:hover { background: linear-gradient(180deg, #ffffff, #e4f2ff); }
+button.ghost:hover { background: rgba(207, 232, 255, 0.08); }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: .6; cursor: wait; }
 button.ghost { color: var(--ice); background: transparent; border: 1px solid var(--frost-border); }

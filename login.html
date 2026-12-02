@@ -7,20 +7,19 @@
   <meta name="referrer" content="no-referrer">
   <title>Log in | Massanutten New Year's</title>
   <link rel="icon" href="./favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <style>
     body { display: grid; place-items: center; overflow: hidden; }
-    .mountains {
-      position: fixed; inset: auto 0 0 0; height: 24vh; pointer-events: none; z-index: 0;
-      background: linear-gradient(180deg, #c9dcf2 0%, #7f9dc0 100%);
-      opacity: .55;
-      clip-path: polygon(0 100%, 0 55%, 18% 20%, 32% 50%, 50% 5%, 68% 45%, 82% 25%, 100% 60%, 100% 100%);
-    }
     .card { width: min(380px, 92vw); padding: 2rem 1.75rem; }
     .card h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
     .card h1 span { color: var(--ice); }
     .sub { margin: 0 0 1.5rem; color: var(--ice-dim); font-size: .95rem; }
-    button[type="submit"] { width: 100%; margin-top: 1.4rem; }
+    .show-password {
+      display: inline-flex; align-items: center; gap: .45rem; margin: .7rem 0 0;
+      font-size: .85rem; text-transform: none; letter-spacing: 0; color: var(--ice-dim); cursor: pointer;
+    }
+    .show-password input { width: 1rem; height: 1rem; padding: 0; margin: 0; accent-color: var(--ice); cursor: pointer; }
+    button[type="submit"] { width: 100%; margin-top: 1.1rem; }
     #status { margin: 1rem 0 0; text-align: center; }
     .alt { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
     .alt a { color: var(--ice-dim); }
@@ -37,14 +36,15 @@
       <input id="email" type="email" maxlength="254" autocomplete="email" required>
       <label for="password">Password</label>
       <input id="password" type="password" maxlength="72" autocomplete="current-password" required>
+      <label class="show-password" for="show-password"><input id="show-password" type="checkbox"> Show password</label>
       <button id="submit" type="submit">Log in</button>
     </form>
     <p id="status" class="status" role="status"></p>
     <p class="alt"><a href="./reset.html">Forgot your password?</a></p>
   </main>
 
-  <script src="./vendor/supabase-js-2.117.3.umd.js?v=20"></script>
-  <script src="./snow.js?v=20"></script>
-  <script type="module" src="./login.js?v=20"></script>
+  <script src="./vendor/supabase-js-2.117.3.umd.js?v=21"></script>
+  <script src="./snow.js?v=21"></script>
+  <script type="module" src="./login.js?v=21"></script>
 </body>
 </html>

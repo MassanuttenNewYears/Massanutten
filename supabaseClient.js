@@ -2,7 +2,7 @@
 // NEVER put the service_role key in this repo; RLS protects the data.
 // supabase-js is vendored (./vendor/supabase-js-2.117.3.umd.js, loaded by a classic <script>
 // before this module) so no third-party code runs on these pages.
-const { createClient } = window.supabase;
+const { createClient, isAuthRetryableFetchError } = window.supabase;
 
 // Clickjacking defense (GitHub Pages cannot send frame-ancestors headers): refuse to render in a frame.
 if (window.top !== window.self) {
@@ -45,6 +45,10 @@ export async function verifyRecoveryCode(email, token) {
   if (!result.error) sessionStorage.setItem(STAMP_KEY, String(Date.now()));
   return result;
 }
+
+// The request never got an Auth answer: offline, or cancelled because the page is navigating away
+// (a link clicked while a re-check is in flight). That says nothing about the session, so keep it.
+export const noAuthAnswer = (error) => isAuthRetryableFetchError(error);
 
 export function sessionExpired() {
   const at = Number(sessionStorage.getItem(STAMP_KEY));

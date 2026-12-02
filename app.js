@@ -1,5 +1,5 @@
-import { supabase, sessionExpired, endSession } from "./supabaseClient.js?v=20";
-import { computeIdentities, badge, avatarMap, gearIcon } from "./identity.js?v=20";
+import { supabase, sessionExpired, endSession, noAuthAnswer } from "./supabaseClient.js?v=21";
+import { computeIdentities, badge, avatarMap, gearIcon } from "./identity.js?v=21";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, children = []) => {
@@ -290,6 +290,7 @@ async function guard() {
     return toLogin();
   }
   const { data: userData, error } = await supabase.auth.getUser();
+  if (noAuthAnswer(error)) return;
   if (error || !userData.user) {
     await endSession();
     return toLogin();

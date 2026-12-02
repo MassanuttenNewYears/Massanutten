@@ -1,4 +1,4 @@
-import { supabase, verifyRecoveryCode, endSession } from "./supabaseClient.js?v=20";
+import { supabase, verifyRecoveryCode, endSession } from "./supabaseClient.js?v=21";
 
 const $ = (id) => document.getElementById(id);
 const STEPS = ["email-form", "code-form", "password-form"];

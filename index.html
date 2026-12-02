@@ -7,9 +7,9 @@
   <meta name="referrer" content="no-referrer">
   <title>Massanutten New Year's</title>
   <link rel="icon" href="./favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <style>
-    .page { max-width: 1600px; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: grid; gap: 1.5rem; }
+    .page { position: relative; z-index: 1; max-width: 1600px; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: grid; gap: 1.5rem; }
 
     header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     header.top h1 { margin: 0; font-size: 1.8rem; }
@@ -169,6 +169,8 @@
   </style>
 </head>
 <body>
+  <div class="mountains" aria-hidden="true"></div>
+
   <div class="page" id="app" hidden>
     <div class="layout">
     <div class="main-col">
@@ -243,8 +245,8 @@
     <p class="status" id="status" role="status"></p>
   </div>
 
-  <script src="./vendor/supabase-js-2.117.3.umd.js?v=20"></script>
-  <script src="./snow.js?v=20"></script>
-  <script type="module" src="./app.js?v=20"></script>
+  <script src="./vendor/supabase-js-2.117.3.umd.js?v=21"></script>
+  <script src="./snow.js?v=21"></script>
+  <script type="module" src="./app.js?v=21"></script>
 </body>
 </html>

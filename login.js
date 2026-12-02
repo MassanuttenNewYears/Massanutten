@@ -1,4 +1,4 @@
-import { supabase, signIn as rawSignIn, sessionExpired, endSession } from "./supabaseClient.js?v=20";
+import { supabase, signIn as rawSignIn, sessionExpired, endSession } from "./supabaseClient.js?v=21";
 
 const $ = (id) => document.getElementById(id);
 const goHome = () => window.location.replace("./");
@@ -47,8 +47,15 @@ async function init() {
   goHome();
 }
 
+$("show-password").addEventListener("change", () => {
+  $("password").type = $("show-password").checked ? "text" : "password";
+});
+
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  // Password managers only offer to save fields that are type=password when the form is sent.
+  $("password").type = "password";
+  $("show-password").checked = false;
   $("submit").disabled = true;
   setStatus("");
   const error = await signIn($("email").value.trim(), $("password").value);
