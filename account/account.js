@@ -1,5 +1,5 @@
-import { supabase, sessionExpired, endSession, noAuthAnswer } from "../supabaseClient.js?v=21";
-import { computeIdentities, badge, gearIcon } from "../identity.js?v=21";
+import { supabase, sessionExpired, endSession, noAuthAnswer } from "../supabaseClient.js?v=22";
+import { computeIdentities, badge, gearIcon } from "../identity.js?v=22";
 
 const $ = (id) => document.getElementById(id);
 const toLogin = () => window.location.replace("../login.html");
@@ -59,6 +59,8 @@ async function render(user) {
   $("who-name").textContent = me?.display_name || accountLabel(user);
   $("who").append(gearIcon());
   if (me) {
+    showRsvp(rsvpOf(people.data?.find((p) => p.id === me.person_id)));
+    $("rsvp").hidden = false;
     fillForm();
     await loadDrivers();
     await loadLiquor();
@@ -69,6 +71,46 @@ async function render(user) {
   if (details.error) return setStatus(details.error.message, "error");
   if (!me) setStatus("This account has no roster entry, so there is no profile to edit.", "error");
 }
+
+// A yes needs first_signed_in_at, which mark_first_sign_in() sets, same as accepting on the invite page.
+const RSVP_RPC = { yes: "accept_invite", maybe: "maybe_invite", no: "decline_invite" };
+
+// null when unanswered, or when RLS hides a yes_only row that is not a yes.
+function rsvpOf(person) {
+  if (!person) return null;
+  if (person.declined_at) return "no";
+  if (person.maybe_at) return "maybe";
+  return person.first_signed_in_at ? "yes" : null;
+}
+
+function showRsvp(state) {
+  for (const button of document.querySelectorAll("[data-rsvp]")) {
+    const on = button.dataset.rsvp === state;
+    button.setAttribute("aria-pressed", String(on));
+    button.classList.toggle("ghost", !on);
+  }
+}
+
+$("rsvp").addEventListener("click", async (e) => {
+  const choice = e.target.closest("[data-rsvp]")?.dataset.rsvp;
+  if (!choice || !me) return;
+  const buttons = document.querySelectorAll("[data-rsvp]");
+  for (const button of buttons) button.disabled = true;
+  setStatus("");
+  let { error } = await supabase.rpc(RSVP_RPC[choice]);
+  if (!error && choice === "yes") ({ error } = await supabase.rpc("mark_first_sign_in"));
+  for (const button of buttons) button.disabled = false;
+  if (error) return setStatus(error.message, "error");
+  showRsvp(choice);
+  setStatus("RSVP updated.", "ok");
+  const { data } = await supabase.from("people").select("id,display_name,first_signed_in_at,declined_at,maybe_at");
+  if (data) {
+    identities = computeIdentities(data);
+    showPicture();
+  }
+  $("drivers").hidden = true;
+  await loadDrivers();
+});
 
 function fillForm() {
   avatar = me.avatar || null;

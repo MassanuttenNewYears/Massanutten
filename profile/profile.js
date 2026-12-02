@@ -1,5 +1,5 @@
-import { supabase, sessionExpired, endSession, noAuthAnswer } from "../supabaseClient.js?v=21";
-import { computeIdentities, badge, avatarMap } from "../identity.js?v=21";
+import { supabase, sessionExpired, endSession, noAuthAnswer } from "../supabaseClient.js?v=22";
+import { computeIdentities, badge, avatarMap } from "../identity.js?v=22";
 
 const $ = (id) => document.getElementById(id);
 const toLogin = () => window.location.replace("../login.html");

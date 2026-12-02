@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Account | Massanutten New Year's</title>
   <link rel="icon" href="../favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=21">
+  <link rel="stylesheet" href="../styles.css?v=22">
   <style>
     body { display: grid; place-items: center; min-height: 100vh; overflow: auto; }
     @supports (place-items: safe center) {
@@ -20,6 +20,10 @@
     .back { color: var(--ice); font-size: .85rem; }
     button[type="submit"] { width: 100%; margin-top: 1.4rem; }
     #status { margin: 1rem 0 0; text-align: center; }
+    #rsvp { margin: 0 0 1.25rem; }
+    #rsvp h2 { margin-bottom: .5rem; }
+    .rsvp-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .rsvp-toggle button { padding: .55rem .4rem; font-size: .9rem; }
     #liquor { margin: 0 0 1.25rem; }
     #liquor h2 { margin-bottom: .35rem; }
     .liquor-line { margin: 0; font-size: 1.05rem; }
@@ -55,6 +59,15 @@
     <p><a class="back" href="../">Back</a></p>
     <h1>Your <span>account</span></h1>
     <p class="sub">Signed in as <span id="who"><span id="who-name"></span></span></p>
+
+    <section id="rsvp" hidden>
+      <h2>Your RSVP</h2>
+      <div class="rsvp-toggle" role="group" aria-label="Your RSVP">
+        <button type="button" class="ghost" data-rsvp="yes" aria-pressed="false">Coming</button>
+        <button type="button" class="ghost" data-rsvp="maybe" aria-pressed="false">Maybe</button>
+        <button type="button" class="ghost" data-rsvp="no" aria-pressed="false">Can't come</button>
+      </div>
+    </section>
 
     <section id="liquor" hidden>
       <h2>Secret liquor</h2>
@@ -108,8 +121,8 @@
     <p id="status" class="status" role="status"></p>
   </main>
 
-  <script src="../vendor/supabase-js-2.117.3.umd.js?v=21"></script>
-  <script src="../snow.js?v=21"></script>
-  <script type="module" src="./account.js?v=21"></script>
+  <script src="../vendor/supabase-js-2.117.3.umd.js?v=22"></script>
+  <script src="../snow.js?v=22"></script>
+  <script type="module" src="./account.js?v=22"></script>
 </body>
 </html>
