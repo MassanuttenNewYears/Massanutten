@@ -80,6 +80,18 @@ button:active { transform: translateY(1px); }
 button:disabled { opacity: .6; cursor: wait; }
 button.ghost { color: var(--ice); background: transparent; border: 1px solid var(--frost-border); }
 
+.shape { display: block; width: 22px; height: 22px; flex: none; }
+.avatar { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px var(--frost-border); }
+
+/* ASCII gear: rendered at 10px and scaled down so it sits at letter height beside the account name.
+   transform keeps browser minimum font sizes from enlarging it. */
+.gear { display: inline-block; position: relative; width: 12px; height: 12px; margin-left: .4em; vertical-align: -1px; }
+.gear pre {
+  position: absolute; left: 0; top: 0; margin: 0;
+  font: 700 10px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  color: currentColor; transform: scale(.077); transform-origin: 0 0; pointer-events: none;
+}
+
 .status { min-height: 1.3em; font-size: .9rem; }
 .status.error { color: var(--error); }
 .status.ok { color: #9fe3a8; }

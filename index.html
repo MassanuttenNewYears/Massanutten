@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Massanutten New Year's</title>
   <link rel="icon" href="./favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=19">
+  <link rel="stylesheet" href="./styles.css?v=20">
   <style>
     .page { max-width: 1600px; margin: 0 auto; padding: 1.5rem 1rem 4rem; display: grid; gap: 1.5rem; }
 
@@ -15,7 +15,8 @@
     header.top h1 { margin: 0; font-size: 1.8rem; }
     header.top h1 span { color: var(--ice); }
     .who { color: var(--ice-dim); font-size: .9rem; display: flex; align-items: center; gap: .75rem; }
-    .who a { color: var(--ice); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+    .who a { color: var(--ice); font-weight: 700; text-decoration: none; }
+    .who a:hover #who-name { text-decoration: underline; text-underline-offset: .18em; }
     .who button { padding: .45rem .8rem; font-size: .85rem; }
 
     .hero { display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
@@ -134,8 +135,9 @@
     .bring-table td:last-child:not(.empty) { width: 1%; white-space: nowrap; }
     .bring-table .who-name { color: var(--ice); font-weight: 600; }
     .bring-table .empty { color: var(--muted); font-style: italic; }
-    .shape { display: block; width: 22px; height: 22px; flex: none; }
     .name-wrap { display: inline-flex; align-items: center; gap: .45rem; }
+    .name-link { display: inline-flex; color: inherit; text-decoration: none; margin: -.2rem -.45rem; padding: .2rem .45rem; border-radius: 10px; transition: background-color .15s, box-shadow .15s; }
+    .name-link:hover, .name-link:focus-visible { outline: none; background: rgba(207, 232, 255, 0.1); box-shadow: 0 0 0 1px rgba(207, 232, 255, 0.35), 0 0 12px rgba(207, 232, 255, 0.15); }
     .bring-table .row-actions { display: flex; gap: .3rem; white-space: nowrap; }
     .bring-table button { padding: .2rem .5rem; font-size: .75rem; }
     .bring-form .bring-buttons { display: flex; gap: .5rem; margin-top: .6rem; }
@@ -172,7 +174,7 @@
     <div class="main-col">
     <header class="top">
       <h1>Massanutten <span>New Year's</span></h1>
-      <div class="who">Signed in as <a id="who" href="account/"></a> <button id="logout" class="ghost" type="button">Log out</button></div>
+      <div class="who">Signed in as <a id="who" href="account/" title="Your profile and settings"><span id="who-name"></span></a> <button id="logout" class="ghost" type="button">Log out</button></div>
     </header>
 
     <section class="card hero">
@@ -241,8 +243,8 @@
     <p class="status" id="status" role="status"></p>
   </div>
 
-  <script src="./vendor/supabase-js-2.117.3.umd.js?v=19"></script>
-  <script src="./snow.js?v=19"></script>
-  <script type="module" src="./app.js?v=19"></script>
+  <script src="./vendor/supabase-js-2.117.3.umd.js?v=20"></script>
+  <script src="./snow.js?v=20"></script>
+  <script type="module" src="./app.js?v=20"></script>
 </body>
 </html>

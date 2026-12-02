@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Account | Massanutten New Year's</title>
   <link rel="icon" href="../favicon.png">
-  <link rel="stylesheet" href="../styles.css?v=19">
+  <link rel="stylesheet" href="../styles.css?v=20">
   <style>
     body { display: grid; place-items: center; min-height: 100vh; overflow: auto; }
     @supports (place-items: safe center) {
@@ -24,8 +24,6 @@
     .card h1 span { color: var(--ice); }
     .sub { margin: 0 0 1.25rem; color: var(--ice-dim); font-size: .95rem; }
     .back { color: var(--ice); font-size: .85rem; }
-    .account-name { margin: 0 0 1rem; color: #fff; font-size: 1.15rem; }
-    .current { margin: .35rem 0 0; color: var(--ice-dim); font-size: .95rem; }
     button[type="submit"] { width: 100%; margin-top: 1.4rem; }
     #status { margin: 1rem 0 0; text-align: center; }
     #liquor { margin: 0 0 1.25rem; }
@@ -37,6 +35,23 @@
     .drivers-table th { text-align: left; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ice-dim); padding: .2rem 0 .45rem; border-bottom: 1px solid var(--frost-border); }
     .drivers-table td { padding: .45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
     .drivers-table .empty { color: var(--muted); font-style: italic; }
+    #who { color: var(--ice); font-weight: 700; }
+    .pic-row { display: flex; align-items: center; gap: 1rem; }
+    .pic-preview { width: 72px; height: 72px; flex: none; display: grid; place-items: center; }
+    .pic-preview .shape { width: 72px; height: 72px; }
+    .pic-preview .shape-none { color: var(--muted); font-size: 1.5rem; }
+    .pic-actions { display: grid; gap: .4rem; }
+    .pic-actions input[type="file"] { padding: .45rem; font-size: .85rem; }
+    .pic-actions button { padding: .4rem .8rem; font-size: .85rem; justify-self: start; }
+    select {
+      width: 100%; padding: .75rem .9rem; border-radius: 10px; font-size: 1rem; color: #fff;
+      background: rgba(7, 20, 40, 0.55); border: 1px solid rgba(207, 232, 255, 0.3); outline: none;
+    }
+    select:focus { border-color: var(--ice); box-shadow: 0 0 0 3px rgba(207, 232, 255, 0.2); }
+    #custom-pronouns { margin-top: .5rem; }
+    .hint { margin: .3rem 0 0; color: var(--muted); font-size: .8rem; }
+    .change-password { margin: 1.25rem 0 0; text-align: center; font-size: .9rem; }
+    .change-password a { color: var(--ice-dim); }
   </style>
 </head>
 <body>
@@ -45,22 +60,48 @@
   <main class="card" id="app" hidden>
     <p><a class="back" href="../">Back</a></p>
     <h1>Your <span>account</span></h1>
-    <p class="sub">Signed in as <span id="who"></span></p>
-    <p class="account-name" id="display-name"></p>
+    <p class="sub">Signed in as <span id="who"><span id="who-name"></span></span></p>
 
     <section id="liquor" hidden>
       <h2>Secret liquor</h2>
       <p class="liquor-line">Your target is <span id="liquor-name"></span>.</p>
     </section>
 
-    <label for="current-password">Current password</label>
-    <p class="current" id="current-password">Cannot be shown. Only a hash is stored.</p>
+    <form id="profile-form">
+      <label for="picture">Profile picture</label>
+      <div class="pic-row">
+        <div class="pic-preview" id="pic-preview"></div>
+        <div class="pic-actions">
+          <input id="picture" type="file" accept="image/jpeg,image/png,image/webp">
+          <button type="button" id="remove-picture" class="ghost" hidden>Remove picture</button>
+        </div>
+      </div>
+      <p class="hint">Replaces your shape everywhere once you RSVP yes.</p>
 
-    <form id="password-form">
-      <label for="new-password">Set your own password (10+ characters)</label>
-      <input id="new-password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required>
-      <button type="submit" id="save-password">Save</button>
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" maxlength="25" autocomplete="tel">
+
+      <label for="pronouns">Pronouns</label>
+      <select id="pronouns">
+        <option value="">None</option>
+        <option>he/him</option>
+        <option>he/her</option>
+        <option>he/them</option>
+        <option>she/him</option>
+        <option>she/her</option>
+        <option>she/them</option>
+        <option>they/him</option>
+        <option>they/her</option>
+        <option>they/them</option>
+        <option>he/they</option>
+        <option>she/they</option>
+        <option value="custom">Custom</option>
+      </select>
+      <input id="custom-pronouns" type="text" maxlength="40" autocomplete="off" placeholder="Your pronouns" aria-label="Custom pronouns" hidden>
+
+      <button type="submit" id="save-profile">Save</button>
     </form>
+    <p class="change-password"><a href="../reset.html">Change password</a></p>
     <section id="drivers" hidden>
       <h2>Potential drivers</h2>
       <table class="drivers-table">
@@ -73,8 +114,8 @@
     <p id="status" class="status" role="status"></p>
   </main>
 
-  <script src="../vendor/supabase-js-2.117.3.umd.js?v=19"></script>
-  <script src="../snow.js?v=19"></script>
-  <script type="module" src="./account.js?v=19"></script>
+  <script src="../vendor/supabase-js-2.117.3.umd.js?v=20"></script>
+  <script src="../snow.js?v=20"></script>
+  <script type="module" src="./account.js?v=20"></script>
 </body>
 </html>

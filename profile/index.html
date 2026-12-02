@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://vxevjynsfzemnzqxcfgt.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Profile | Massanutten New Year's</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../styles.css?v=20">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; overflow: auto; }
+    .mountains {
+      position: fixed; inset: auto 0 0 0; height: 24vh; pointer-events: none; z-index: 0;
+      background: linear-gradient(180deg, #c9dcf2 0%, #7f9dc0 100%);
+      opacity: .55;
+      clip-path: polygon(0 100%, 0 55%, 18% 20%, 32% 50%, 50% 5%, 68% 45%, 82% 25%, 100% 60%, 100% 100%);
+    }
+    .card { width: min(380px, 92vw); padding: 2rem 1.75rem; text-align: center; }
+    .back { color: var(--ice); font-size: .85rem; }
+    .back-row { margin: 0 0 1rem; text-align: left; }
+    .profile-badge { display: grid; place-items: center; margin: 0 auto 1rem; }
+    .profile-badge .shape { width: 120px; height: 120px; }
+    .profile-name { margin: 0; font-size: 1.6rem; color: #fff; overflow-wrap: anywhere; }
+    .pronouns { margin-left: .4rem; font-size: 1rem; font-weight: 400; color: var(--ice-dim); }
+    .phone { margin: .6rem 0 0; font-size: 1.05rem; }
+    .phone a { color: var(--ice); }
+    .unavailable { margin: 0; color: var(--ice-dim); }
+  </style>
+</head>
+<body>
+  <div class="mountains" aria-hidden="true"></div>
+
+  <main class="card" id="app" hidden>
+    <p class="back-row"><a class="back" href="../">Back</a></p>
+    <div id="profile" hidden>
+      <div class="profile-badge" id="badge"></div>
+      <h1 class="profile-name"><span id="name"></span><span class="pronouns" id="pronouns" hidden></span></h1>
+      <p class="phone" id="phone-row" hidden><a id="phone"></a></p>
+    </div>
+    <p class="unavailable" id="unavailable" hidden>This profile isn't available.</p>
+  </main>
+
+  <script src="../vendor/supabase-js-2.117.3.umd.js?v=20"></script>
+  <script src="../snow.js?v=20"></script>
+  <script type="module" src="./profile.js?v=20"></script>
+</body>
+</html>

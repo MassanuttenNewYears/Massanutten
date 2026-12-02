@@ -1,4 +1,4 @@
-import { supabase, signIn as rawSignIn, sessionExpired, endSession } from "./supabaseClient.js?v=19";
+import { supabase, signIn as rawSignIn, sessionExpired, endSession } from "./supabaseClient.js?v=20";
 
 const $ = (id) => document.getElementById(id);
 const goHome = () => window.location.replace("./");

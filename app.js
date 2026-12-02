@@ -1,4 +1,5 @@
-import { supabase, sessionExpired, endSession } from "./supabaseClient.js?v=19";
+import { supabase, sessionExpired, endSession } from "./supabaseClient.js?v=20";
+import { computeIdentities, badge, avatarMap, gearIcon } from "./identity.js?v=20";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, children = []) => {
@@ -7,51 +8,9 @@ const el = (tag, props = {}, children = []) => {
   return node;
 };
 
-// ---- Identity badges. Only people who RSVPed yes (signed in/set a password, not declined, not maybe)
-// get one. Ranked oldest-first by first_signed_in_at (order of RSVPing yes): rank 0 = triangle +
-// Maize & Blue, rank 1 = square + Scarlet/Gray/White, rank 2 = pentagon + Maize & Blue ...
-// shape = 3 + rank % 7 (triangle to nonagon), color = rank % 2. Existing ranks never change
-// unless someone switches to maybe/no.
-const SHAPE_NAMES = ["Triangle", "Square", "Pentagon", "Hexagon", "Heptagon", "Octagon", "Nonagon"];
-const SVG_NS = "http://www.w3.org/2000/svg";
-let identities = new Map(); // display_name -> { rank }
-
-function computeIdentities(people) {
-  const yes = people
-    .filter((p) => p.first_signed_in_at && !p.declined_at && !p.maybe_at)
-    .sort((a, b) => new Date(a.first_signed_in_at) - new Date(b.first_signed_in_at));
-  identities = new Map(yes.map((p, rank) => [p.display_name, { rank }]));
-}
-
-function svgEl(tag, attrs) {
-  const node = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  return node;
-}
-
-function shapeBadge(name) {
-  const id = identities.get(name);
-  if (!id) return el("span", { className: "shape-none", textContent: "-", title: "No RSVP yes yet" });
-  const sides = 3 + (id.rank % 7);
-  const maizeBlue = id.rank % 2 === 0;
-  const points = Array.from({ length: sides }, (_, i) => {
-    const a = -Math.PI / 2 + (i * 2 * Math.PI) / sides; // first vertex points up
-    return `${(12 + 9.5 * Math.cos(a)).toFixed(2)},${(12 + 9.5 * Math.sin(a)).toFixed(2)}`;
-  }).join(" ");
-  const svg = svgEl("svg", { viewBox: "0 0 24 24", class: "shape", role: "img" });
-  svg.setAttribute("aria-label", `${SHAPE_NAMES[sides - 3]}, ${maizeBlue ? "maize and blue" : "scarlet, gray and white"}`);
-  if (maizeBlue) {
-    svg.append(svgEl("polygon", { points, fill: "#FFCB05", stroke: "#00274C", "stroke-width": 2.4, "stroke-linejoin": "round" }));
-  } else {
-    // gray outline, scarlet fill, white inner stroke
-    svg.append(svgEl("polygon", { points, fill: "#BB0000", stroke: "#8a8d8f", "stroke-width": 3.4, "stroke-linejoin": "round" }));
-    svg.append(svgEl("polygon", { points, fill: "#BB0000", stroke: "#ffffff", "stroke-width": 1.2, "stroke-linejoin": "round" }));
-  }
-  const title = svgEl("title", {});
-  title.textContent = svg.getAttribute("aria-label");
-  svg.append(title);
-  return svg;
-}
+let identities = new Map(); // display_name -> { rank, id }
+let avatars = new Map(); // person id -> data URL
+const shapeBadge = (name) => badge(identities, avatars, name);
 
 function setStatus(id, text, kind = "") {
   $(id).textContent = text;
@@ -75,10 +34,13 @@ function renderName(person) {
     name = el("span", { className: "name active", ariaLabel: person.display_name }, letters);
   }
   if (!person.declined_at) {
-    // RSVP-yes people get their shape badge next to the name (legend samples have no identity).
-    return identities.has(person.display_name)
-      ? el("span", { className: "name-wrap" }, [shapeBadge(person.display_name), name])
-      : name;
+    // RSVP-yes people get their badge next to the name and link to their profile
+    // (legend samples have no identity).
+    const id = identities.get(person.display_name);
+    if (!id) return name;
+    return el("a", { className: "name-link", href: `profile/?id=${id.id}` }, [
+      el("span", { className: "name-wrap" }, [shapeBadge(person.display_name), name]),
+    ]);
   }
   // Declined: red X through the name.
   return el("span", { className: "declined", title: "Not coming" }, [name]);
@@ -155,19 +117,21 @@ function renderItinerary(days) {
 }
 
 async function loadAll() {
-  const [people, days, cfg] = await Promise.all([
-    supabase.from("people").select("display_name,group_label,sort_order,first_signed_in_at,declined_at,maybe_at").order("id"),
+  const [people, days, cfg, pics] = await Promise.all([
+    supabase.from("people").select("id,display_name,group_label,sort_order,first_signed_in_at,declined_at,maybe_at").order("id"),
     supabase.from("itinerary_days").select("day_number,day_date,items").order("day_number"),
     supabase.from("site_config").select("key,value"),
+    supabase.rpc("list_avatars"),
   ]);
   const error = people.error || days.error || cfg.error;
   if (error) return setStatus("status", error.message, "error");
+  avatars = pics.error ? new Map() : avatarMap(pics.data);
   const headline = (cfg.data || []).find((r) => r.key === "welcome_headline")?.value || "";
   if (headline) {
     $("welcome").textContent = headline;
     shakeLetters($("welcome"));
   }
-  computeIdentities(people.data);
+  identities = computeIdentities(people.data);
   renderRoster(people.data);
   renderItinerary(days.data);
   loadBring(); // after identities so badges are right
@@ -335,13 +299,21 @@ async function guard() {
 
 function render(user) {
   $("app").hidden = false;
-  $("who").textContent = user.email.endsWith("@guest.massanutten.invalid")
-    ? user.email.split("@")[0]
-    : user.email;
   if (!loaded) {
     loaded = true;
+    $("who").append(gearIcon());
+    loadWho(user);
     loadAll();
   }
+}
+
+// Header shows the roster name; accounts without a roster row fall back to the login label.
+async function loadWho(user) {
+  const { data, error } = await supabase.rpc("my_details");
+  const name = !error && data?.[0]?.display_name;
+  $("who-name").textContent = name || (user.email.endsWith("@guest.massanutten.invalid")
+    ? user.email.split("@")[0]
+    : user.email);
 }
 
 $("logout").addEventListener("click", async () => {
