@@ -39,6 +39,13 @@ export async function signIn(credentials) {
   return result;
 }
 
+// Password reset: the emailed code signs the user in, so record the sign-in time like signIn does.
+export async function verifyRecoveryCode(email, token) {
+  const result = await supabase.auth.verifyOtp({ email, token, type: "recovery" });
+  if (!result.error) sessionStorage.setItem(STAMP_KEY, String(Date.now()));
+  return result;
+}
+
 export function sessionExpired() {
   const at = Number(sessionStorage.getItem(STAMP_KEY));
   return !at || Date.now() - at > MAX_SESSION_MS;

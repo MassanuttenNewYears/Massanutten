@@ -1,4 +1,4 @@
-import { supabase, sessionExpired, endSession } from "./supabaseClient.js?v=18";
+import { supabase, sessionExpired, endSession } from "./supabaseClient.js?v=19";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, children = []) => {

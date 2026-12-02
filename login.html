@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Log in | Massanutten New Year's</title>
   <link rel="icon" href="./favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./styles.css?v=19">
   <style>
     body { display: grid; place-items: center; overflow: hidden; }
     .mountains {
@@ -22,6 +22,8 @@
     .sub { margin: 0 0 1.5rem; color: var(--ice-dim); font-size: .95rem; }
     button[type="submit"] { width: 100%; margin-top: 1.4rem; }
     #status { margin: 1rem 0 0; text-align: center; }
+    .alt { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+    .alt a { color: var(--ice-dim); }
   </style>
 </head>
 <body>
@@ -38,10 +40,11 @@
       <button id="submit" type="submit">Log in</button>
     </form>
     <p id="status" class="status" role="status"></p>
+    <p class="alt"><a href="./reset.html">Forgot your password?</a></p>
   </main>
 
-  <script src="./vendor/supabase-js-2.117.3.umd.js?v=18"></script>
-  <script src="./snow.js?v=18"></script>
-  <script type="module" src="./login.js?v=18"></script>
+  <script src="./vendor/supabase-js-2.117.3.umd.js?v=19"></script>
+  <script src="./snow.js?v=19"></script>
+  <script type="module" src="./login.js?v=19"></script>
 </body>
 </html>

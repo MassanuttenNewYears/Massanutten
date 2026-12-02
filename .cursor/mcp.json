@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "supabase": {
+    "supabase-massanutten": {
       "url": "https://mcp.supabase.com/mcp?project_ref=vxevjynsfzemnzqxcfgt",
       "headers": {}
     }

@@ -1,4 +1,4 @@
-import { supabase, signIn as stampedSignIn, endSession } from "./supabaseClient.js?v=18";
+import { supabase, signIn as stampedSignIn, endSession } from "./supabaseClient.js?v=19";
 
 const $ = (id) => document.getElementById(id);
 const show = (...ids) => {
